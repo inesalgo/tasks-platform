@@ -47,10 +47,9 @@ def health():
 def list_tasks():
     if not DATABASE_URL:
         raise HTTPException(status_code=503, detail="Database not configured")
-    with psycopg.connect(DATABASE_URL) as conn:
-        with conn.cursor() as cur:
-            cur.execute("SELECT id, title, created_at FROM tasks ORDER BY id")
-            rows = cur.fetchall()
+    with psycopg.connect(DATABASE_URL) as conn, conn.cursor() as cur:
+        cur.execute("SELECT id, title, created_at FROM tasks ORDER BY id")
+        rows = cur.fetchall()
     return [
         {"id": row[0], "title": row[1], "created_at": row[2].isoformat()}
         for row in rows
