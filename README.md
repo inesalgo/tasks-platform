@@ -7,7 +7,7 @@ Plateforme DevOps construite autour d'une API de gestion de tâches (FastAPI + P
 ## État d'avancement
 
 - [x] **Projet 1 — Pipeline CI/CD complet** (FastAPI, Docker, GitHub Actions, Ruff, pytest, Trivy, GHCR)
-- [ ] **Projet 2 — Infrastructure AWS avec Terraform**
+- [x] **Projet 2 — Infrastructure AWS avec Terraform**
 - [ ] **Projet 3 — Déploiement sur Kubernetes (Kind)**
 - [ ] **Projet 4 — Monitoring (Prometheus & Grafana)**
 - [ ] **Projet 5 — Architecture haute disponibilité locale**
