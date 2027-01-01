@@ -110,3 +110,25 @@ terraform/
 └── modules/
     ├── network/
     └── compute/
+## Projet 3 — Orchestration locale avec Kubernetes (`kind`)
+
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+
+Déploiement de l'API **Tasks Platform** (`tasks-api:latest`) sur un cluster Kubernetes local avec **`kind`** (*Kubernetes IN Docker*).
+
+### Architecture déployée
+* **Namespace** (`k8s/namespace.yaml`) : isolation des ressources dans `tasks-platform`
+* **Deployment** (`k8s/deployment.yaml`) :
+  * **2 réplicas** de `tasks-api` (`imagePullPolicy: IfNotPresent`)
+  * Port conteneur exposé : `8000`
+  * Requêtes / limites : `100m`–`250m` CPU, `128Mi`–`256Mi` RAM
+* **Service** (`k8s/service.yaml`) : `tasks-api-service` de type `ClusterIP` exposant le port `8000` en interne vers les pods
+
+### Arborescence
+```text
+k8s/
+├── namespace.yaml
+├── deployment.yaml
+└── service.yaml
