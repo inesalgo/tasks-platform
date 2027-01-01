@@ -85,3 +85,28 @@ pytest
 - Déployer l'API et PostgreSQL sur Kubernetes avec sondes, Ingress et autoscaling HPA (Projet 3).
 - Ajouter `/metrics`, des tableaux de bord Grafana et des alertes (Projet 4).
 - Mettre en place une plateforme haute disponibilité multi-zones avec CloudNativePG, TLS et déploiements canary (Projet 5).
+
+## Projet 2 — Infrastructure as Code (Terraform / AWS)
+
+Automatisation d'une infrastructure AWS de base dans la région **`eu-north-1`** (Stockholm) avec **Terraform (`>= 1.10`)** et état distant sécurisé sur **Amazon S3** (chiffrement + verrouillage natif via `use_lockfile = true`).
+
+### Architecture provisionnée
+* **Module `network`** (`terraform/modules/network`) :
+  * VPC (`10.0.0.0/16`) avec support et noms d'hôtes DNS activés
+  * Sous-réseau public (`10.0.1.0/24`) avec attribution d'IP publique automatique
+  * Internet Gateway, table de routage (`0.0.0.0/0`) et association au sous-réseau
+* **Module `compute`** (`terraform/modules/compute`) :
+  * Security Group autorisant SSH (`22`) et l'API (`8000`)
+  * Instance EC2 `t3.micro` (Ubuntu 24.04) avec installation et démarrage automatique de **Docker** via `user_data`
+
+### Arborescence
+```text
+terraform/
+├── backend.tf
+├── main.tf
+├── outputs.tf
+├── providers.tf
+├── variables.tf
+└── modules/
+    ├── network/
+    └── compute/
