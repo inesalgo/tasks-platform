@@ -7,3 +7,11 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 .terraform/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
