@@ -110,6 +110,8 @@ terraform/
 └── modules/
     ├── network/
     └── compute/
+```
+
 ## Projet 3 — Orchestration locale avec Kubernetes (`kind`)
 
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
